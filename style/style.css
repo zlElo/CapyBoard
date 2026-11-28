@@ -373,7 +373,7 @@ select:focus-visible {
 .notice-copy {
     margin: 0;
     color: #4a4034;
-    font-size: 15px;
+    font-size: 14px;
     line-height: 1.65;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
@@ -848,7 +848,7 @@ body.large-display .notice-copy {
 
 body.large-display .rules-list,
 body.large-display .announcement-list {
-    font-size: 18px;
+    font-size: 20px;
     line-height: 1.65;
 }
 
