@@ -223,12 +223,6 @@ select:focus-visible {
     white-space: nowrap;
 }
 
-.clock-seconds {
-    color: #dac9ad;
-    font-size: .5em;
-    letter-spacing: -.04em;
-}
-
 .date-line {
     margin: 13px 0 0;
     color: #e4d7bf;
