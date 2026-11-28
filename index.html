@@ -1,187 +1,82 @@
 <!doctype html>
 <html lang="de">
-
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#efe5d4">
-    <meta name="description" content="CapyBoard – die ruhige, übersichtliche Prüfungsanzeige für eure Klasse.">
-    <title>CapyBoard — Prüfungsübersicht</title>
+    <meta name="description" content="CapyBoard – Prüfungs- und Unterrichtsübersicht für euren Schulalltag.">
+    <title>CapyBoard — Startseite</title>
     <link rel="icon" type="image/x-icon" href="images/logo.png">
     <link rel="stylesheet" href="style/style.css">
-    <script src="script/app.js" defer></script>
-    <script src="script/helper.js" defer></script>
 </head>
 <body>
-    <main class="app-shell">
+    <main class="app-shell home-shell">
         <header class="topbar">
             <div class="brand" aria-label="CapyBoard">
                 <span class="brand-mark" aria-hidden="true">
-                    <img src="images/logo.png" alt="logo">
+                    <img src="images/logo.png" alt="">
                 </span>
                 <div>
                     <p class="brand-name">CapyBoard</p>
-                    <p class="brand-caption">Prüfungsanzeige</p>
+                    <p class="brand-caption">Prüfungs- &amp; Unterrichtsübersicht</p>
                 </div>
             </div>
-            <div class="top-actions">
-                <button class="button" id="settings-open" type="button" aria-haspopup="dialog">
-                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="3"></circle>
-                        <path
-                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0-.33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z">
-                        </path>
-                    </svg>
-                </button>
-                <button class="button" id="large-display-button" type="button" aria-pressed="false">
-                    <span id="large-display-label">Großanzeige</span>
-                </button>
-                <button class="button" id="fullscreen-button" type="button" aria-label="Vollbild aktivieren">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                        <path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4" />
-                    </svg>
-                    <span class="fullscreen-label">Vollbild</span>
-                </button>
-            </div>
+            <p class="home-header-note">Ein ruhiger Ort für den Schulalltag</p>
         </header>
 
-        <section class="hero" aria-labelledby="clock">
-            <div class="hero-copy">
-                <p class="eyebrow">Prüfungsübersicht</p>
-                <svg class="leaf-sprig" viewBox="0 0 150 170" aria-hidden="true">
-                    <path class="stem" d="M16 152C46 126 58 99 79 73s38-42 57-58" />
-                    <path class="leaf" d="M45 126c-20 1-30-10-28-27 17-1 30 9 28 27Z" />
-                    <path class="leaf" d="M58 107c19 4 30-5 30-22-16-5-29 3-30 22Z" />
-                    <path class="leaf" d="M77 83C59 79 53 65 61 50c15 5 22 18 16 33Z" />
-                    <path class="leaf" d="M93 63c19 4 30-6 28-23-16-4-29 5-28 23Z" />
-                    <path class="leaf" d="M115 39c-14-6-18-18-10-31 13 6 19 18 10 31Z" />
-                </svg>
-                <h1 class="clock" id="clock" aria-label="Aktuelle Uhrzeit">
-                    <span id="clock-hours">00:00</span><span class="clock-seconds"></span>
-                </h1>
-                <p class="date-line" id="date-line"></p>
-            </div>
-            <div class="mascot-wrap">
-                <img src="images/logo.png" alt="Capybara-Maskottchen">
-            </div>
-        </section>
-
-        <section class="countdown-card" id="countdown-card" aria-labelledby="countdown-title">
-            <div>
-                <p class="countdown-label" id="countdown-title">Verbleibende Prüfungszeit</p>
-                <p class="countdown-time" id="countdown-time" aria-live="off">Noch nicht gestartet</p>
-                <p class="countdown-detail" id="countdown-detail">Prüfungszeiten in den Einstellungen festlegen</p>
-            </div>
-            <div class="countdown-side">
-                <p class="progress-copy" id="progress-copy">Noch keine Prüfungszeit</p>
-                <div class="progress-track" id="progress-track" role="progressbar" aria-label="Prüfungsfortschritt"
-                    aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-                    <div class="progress-fill" id="progress-fill"></div>
+        <div class="home-main">
+            <section class="hero home-hero" aria-labelledby="welcome-title">
+                <div class="hero-copy home-copy">
+                    <p class="eyebrow">Willkommen bei CapyBoard</p>
+                    <h1 class="home-title" id="welcome-title">Alles Wichtige auf einen Blick.</h1>
+                    <p class="home-intro">Wählt eine Übersicht und der Rest geht ganz von allein</p>
+                    <svg class="leaf-sprig" viewBox="0 0 150 170" aria-hidden="true">
+                        <path class="stem" d="M16 152C46 126 58 99 79 73s38-42 57-58" />
+                        <path class="leaf" d="M45 126c-20 1-30-10-28-27 17-1 30 9 28 27Z" />
+                        <path class="leaf" d="M58 107c19 4 30-5 30-22-16-5-29 3-30 22Z" />
+                        <path class="leaf" d="M77 83C59 79 53 65 61 50c15 5 22 18 16 33Z" />
+                        <path class="leaf" d="M93 63c19 4 30-6 28-23-16-4-29 5-28 23Z" />
+                        <path class="leaf" d="M115 39c-14-6-18-18-10-31 13 6 19 18 10 31Z" />
+                    </svg>
                 </div>
-            </div>
-        </section>
+                <div class="mascot-wrap home-mascot">
+                    <img src="images/logo.png" alt="Capybara-Maskottchen">
+                </div>
+            </section>
 
-        <section class="info-grid" aria-label="Informationen zur Prüfung">
-            <article class="panel">
-                <h2 class="section-heading">Wichtiger Hinweis</h2>
-                <p class="notice-copy" id="notice-copy"></p>
-            </article>
-            <article class="panel">
-                <h2 class="section-heading">Prüfungsregeln</h2>
-                <ul class="rules-list" id="rules-list"></ul>
-            </article>
-        </section>
+            <section class="home-choices" aria-labelledby="choices-title">
+                <h2 class="home-section-title" id="choices-title">Wohin soll es gehen?</h2>
+                <nav class="home-links" aria-label="Übersichten">
+                    <a class="home-link" href="exam.html">
+                        <span class="home-link-copy">
+                            <span class="home-link-kicker">Während Klassenarbeiten</span>
+                            <span class="home-link-title">Prüfungsübersicht</span>
+                            <span class="home-link-description">Uhrzeit, Restzeit und wichtige Hinweise zur Prüfung.</span>
+                        </span>
+                        <svg class="home-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
+                    </a>
+                    <a class="home-link home-link-class" href="class.html">
+                        <span class="home-link-copy">
+                            <span class="home-link-kicker">Im Schulalltag</span>
+                            <span class="home-link-title">Unterrichtsübersicht</span>
+                            <span class="home-link-description">Uhrzeit, Lautstärkemesser oder ein Glücksrad</span>
+                        </span>
+                        <svg class="home-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
+                    </a>
+                </nav>
+            </section>
+        </div>
 
-        <section class="bottom-row" aria-label="Ankündigungen">
-            <article class="panel">
-                <h2 class="section-heading">Ankündigungen</h2>
-                <ul class="announcement-list" id="announcement-list"></ul>
-            </article>
-        </section>
-
-        <footer class="footer">
+        <footer class="footer home-footer">
             <span>CapyBoard</span>
-            <span>Alle Zeiten in eurer lokalen Zeitzone</span>
+            <span>Prüfungen und Unterricht auf einen Blick</span>
         </footer>
     </main>
-
-    <dialog id="settings-dialog" aria-labelledby="settings-title">
-        <form id="settings-form">
-            <div class="dialog-header">
-                <div>
-                    <h2 id="settings-title">Board einrichten</h2>
-                    <p>Änderungen werden automatisch auf diesem Gerät gespeichert.</p>
-                </div>
-                <button class="icon-button" id="settings-close-icon" type="button" aria-label="Einstellungen schließen">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <path d="m6 6 12 12M18 6 6 18" />
-                    </svg>
-                </button>
-            </div>
-            <div class="dialog-body">
-                <section class="settings-section" aria-labelledby="times-heading">
-                    <h3 id="times-heading">Prüfungszeit</h3>
-                    <div class="field-grid">
-                        <div class="field"><label for="start-time">Startzeit</label><input id="start-time"
-                                type="datetime-local"></div>
-                        <div class="field"><label for="end-time">Endzeit</label><input id="end-time"
-                                type="datetime-local"></div>
-                    </div>
-                    <p class="hint">Der Countdown folgt der tatsächlichen Uhrzeit und läuft nach einem Neuladen korrekt
-                        weiter.</p>
-                    <label class="toggle-row"><input id="sound-enabled" type="checkbox"> Dezenter Ton in den letzten 5
-                        Minuten</label>
-                </section>
-
-                <section class="settings-section" aria-labelledby="schedule-heading">
-                    <h3 id="schedule-heading">Prüfung speichern</h3>
-                    <div class="inline-fields">
-                        <div class="field"><label for="schedule-name">Name für den Zeitplan</label><input
-                                id="schedule-name" type="text" maxlength="60" placeholder="z. B. Mathe — Klasse 10">
-                        </div>
-                        <button class="button button-quiet" id="schedule-save" type="button">Zeitplan speichern</button>
-                    </div>
-                    <div class="inline-fields">
-                        <div class="field"><label for="schedule-select">Gespeicherte Zeitpläne</label><select
-                                id="schedule-select">
-                                <option value="">Zeitplan auswählen …</option>
-                            </select></div>
-                        <button class="button button-quiet" id="schedule-load" type="button">Laden</button>
-                        <button class="button button-quiet" id="schedule-delete" type="button"
-                            aria-label="Ausgewählten Zeitplan löschen">Löschen</button>
-                    </div>
-                </section>
-
-                <section class="settings-section" aria-labelledby="notice-heading">
-                    <h3 id="notice-heading">Wichtiger Hinweis</h3>
-                    <div class="field"><label for="notice-input">Text auf dem Board</label><textarea id="notice-input"
-                            maxlength="500"
-                            placeholder="z. B. Hilfsmittel: Taschenrechner erlaubt. Bei Fragen bitte die Hand heben."></textarea>
-                    </div>
-                </section>
-
-                <section class="settings-section" aria-labelledby="rules-heading">
-                    <h3 id="rules-heading">Prüfungsregeln</h3>
-                    <div class="editable-list" id="rules-editor"></div>
-                    <button class="button button-quiet add-button" id="rule-add" type="button">+ Regel
-                        hinzufügen</button>
-                </section>
-
-                <section class="settings-section" aria-labelledby="announcements-heading">
-                    <h3 id="announcements-heading">Ankündigungen</h3>
-                    <div class="editable-list" id="announcements-editor"></div>
-                    <button class="button button-quiet add-button" id="announcement-add" type="button">+ Ankündigung
-                        hinzufügen</button>
-                </section>
-                <p class="save-status" id="save-status" role="status" aria-live="polite"></p>
-            </div>
-            <div class="dialog-footer">
-                <button class="button" id="settings-cancel" type="button">Schließen</button>
-                <button class="button button-primary" type="submit">Fertig</button>
-            </div>
-        </form>
-    </dialog>
-    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>

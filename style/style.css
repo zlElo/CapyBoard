@@ -949,3 +949,242 @@ body.large-display .footer {
         font-size: 20px;
     }
 }
+
+.home-shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 0;
+}
+
+.home-header-note {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.home-main {
+    display: grid;
+    align-content: center;
+    gap: 30px;
+    min-height: 0;
+    padding: 38px 0;
+}
+
+.home-hero {
+    min-height: 220px;
+    grid-template-columns: minmax(0, 1fr) 145px;
+    padding: 34px 40px;
+}
+
+.home-title {
+    max-width: 720px;
+    margin: 0;
+    color: var(--white);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 400;
+    letter-spacing: -.045em;
+    line-height: 1.08;
+}
+
+.home-intro {
+    max-width: 560px;
+    margin: 14px 0 0;
+    color: #e4d7bf;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.home-mascot img {
+    width: 150px;
+}
+
+.home-choices {
+    display: grid;
+    gap: 18px;
+    justify-items: center;
+}
+
+.home-section-title {
+    margin: 0;
+    color: var(--pine);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 25px;
+    font-weight: 400;
+    letter-spacing: -.025em;
+    text-align: center;
+}
+
+.home-links {
+    display: grid;
+    width: min(860px, 100%);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.home-link {
+    display: grid;
+    min-height: 158px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 18px;
+    padding: 25px 27px;
+    color: var(--ink);
+    background: var(--sage);
+    border: 1px solid var(--line);
+    border-radius: 4px 18px 4px 18px;
+    text-decoration: none;
+    transition: background-color .15s ease, transform .15s ease;
+}
+
+.home-link-class {
+    background: #e9dfcd;
+    border-radius: 18px 4px 18px 4px;
+}
+
+.home-link:hover {
+    background: #f3ead9;
+    transform: translateY(-2px);
+}
+
+.home-link:focus-visible {
+    outline: 2px solid var(--clay);
+    outline-offset: 4px;
+}
+
+.home-link-copy {
+    display: grid;
+    gap: 7px;
+}
+
+.home-link-kicker {
+    color: var(--clay);
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: .055em;
+    text-transform: uppercase;
+}
+
+.home-link-title {
+    color: var(--pine);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 27px;
+    letter-spacing: -.03em;
+    line-height: 1.15;
+}
+
+.home-link-description {
+    max-width: 310px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.home-link-arrow {
+    width: 23px;
+    height: 23px;
+    color: var(--pine);
+    transition: transform .15s ease;
+}
+
+.home-link:hover .home-link-arrow {
+    transform: translateX(3px);
+}
+
+.home-footer {
+    align-self: end;
+}
+
+@media (max-width: 800px) {
+    .home-shell {
+        width: min(100% - 32px, 620px);
+    }
+
+    .home-main {
+        gap: 24px;
+        padding: 28px 0;
+    }
+
+    .home-hero {
+        min-height: 200px;
+        grid-template-columns: minmax(0, 1fr) 110px;
+        padding: 27px;
+    }
+
+    .home-mascot img {
+        width: 115px;
+    }
+
+    .home-links {
+        gap: 13px;
+    }
+
+    .home-link {
+        min-height: 148px;
+        padding: 20px;
+    }
+
+    .home-link-title {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 560px) {
+    .home-shell {
+        width: calc(100% - 28px);
+    }
+
+    .home-header-note {
+        display: none;
+    }
+
+    .home-main {
+        align-content: start;
+        gap: 22px;
+        padding: 13px 0 22px;
+    }
+
+    .home-hero {
+        min-height: 0;
+        grid-template-columns: minmax(0, 1fr) 68px;
+        padding: 23px 17px;
+    }
+
+    .home-title {
+        font-size: clamp(31px, 8vw, 40px);
+    }
+
+    .home-intro {
+        margin-top: 10px;
+        font-size: 13px;
+    }
+
+    .home-mascot img {
+        width: 72px;
+    }
+
+    .home-section-title {
+        font-size: 22px;
+    }
+
+    .home-links {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .home-link {
+        min-height: 122px;
+        padding: 18px;
+    }
+
+    .home-link-title {
+        font-size: 23px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-link,
+    .home-link-arrow {
+        transition-duration: .01ms;
+    }
+}
