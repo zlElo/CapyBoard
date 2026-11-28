@@ -307,6 +307,7 @@
         if (event.target.matches("input, textarea")) readSettingsForm();
         if (event.target === elements.soundInput && elements.soundInput.checked) primeAudio();
     });
+    
     $("#rule-add").addEventListener("click", () => {
         state.rules.push("");
         renderSettings();

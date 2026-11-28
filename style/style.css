@@ -468,9 +468,17 @@ dialog::backdrop {
 }
 
 .dialog-body {
-    max-height: calc(90vh - 138px);
+    max-height: calc(80vh - 138px);
     padding: 18px 22px;
     overflow-y: auto;
+}
+
+.dialog-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 9px 22px;
+    border-top: 1px solid var(--line);
 }
 
 .settings-section+.settings-section {
@@ -576,14 +584,6 @@ textarea {
 
 .add-button {
     margin-top: 9px;
-}
-
-.dialog-footer {
-    display: flex;
-    justify-content: flex-end;
-    gap: 8px;
-    padding: 9px 22px;
-    border-top: 1px solid var(--line);
 }
 
 .save-status {
@@ -745,11 +745,7 @@ textarea {
     }
 
     .dialog-header,
-    .dialog-body {
-        padding-right: 16px;
-        padding-left: 16px;
-    }
-
+    .dialog-body,
     .dialog-footer {
         padding-right: 16px;
         padding-left: 16px;
