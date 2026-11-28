@@ -732,10 +732,6 @@ textarea {
         padding: 16px;
     }
 
-    .announcement-list {
-        grid-template-columns: 1fr;
-    }
-
     .field-grid {
         grid-template-columns: 1fr;
     }
