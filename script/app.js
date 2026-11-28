@@ -373,8 +373,12 @@
     });
     $("#fullscreen-button").addEventListener("click", async () => {
         try {
-            if (document.fullscreenElement) await document.exitFullscreen();
-            else await document.documentElement.requestFullscreen();
+            if (document.fullscreenElement) {
+                await document.exitFullscreen();
+            }
+            else {
+                await document.documentElement.requestFullscreen(); 
+            }
         } catch (error) {
             console.error("Der Vollbildmodus konnte nicht geändert werden.", error);
             showToast("Vollbild ist in diesem Browser oder Kontext nicht verfügbar.");
