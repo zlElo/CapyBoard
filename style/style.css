@@ -16,6 +16,10 @@
     text-rendering: optimizeLegibility;
 }
 
+.hide-mouse {
+    cursor: none !important;
+}
+
 * {
     box-sizing: border-box;
 }
