@@ -415,6 +415,10 @@ select:focus-visible {
     line-height: 1.5;
 }
 
+.rules-list {
+    grid-template-columns: minmax(0, 1fr);
+}
+
 .announcement-list li::marker {
     color: var(--clay);
 }

@@ -197,15 +197,21 @@
             const item = document.createElement("li");
             item.className = "rule-item";
             item.textContent = rule;
+            item.style = "white-space: normal; overflow-wrap: break-word;";
             elements.rulesList.append(item);
         });
         elements.announcementList.replaceChildren();
         const announcements = state.announcements.filter((item) => item.trim());
-        if (!announcements.length) addEmptyState(elements.announcementList, "Zurzeit keine Ankündigungen.");
+
+        if (!announcements.length) {
+            addEmptyState(elements.announcementList, "Zurzeit keine Ankündigungen.");
+        }
+
         announcements.forEach((announcement) => {
             const item = document.createElement("li");
             item.className = "announcement-item";
             item.textContent = announcement;
+            item.style = "white-space: normal; overflow-wrap: break-word;";
             elements.announcementList.append(item);
         });
     }
