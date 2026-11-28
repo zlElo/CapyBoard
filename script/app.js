@@ -218,10 +218,12 @@
     }
 
     function makeEditableRow(value, label, onRemove) {
+        var generatedId = Math.floor(1e9 + Math.random() * 9e9); // same like Math.floor(1000000000 + Math.random() * 9000000000);
         const row = document.createElement("div");
         row.className = "editable-item";
         const input = document.createElement("input");
         input.type = "text";
+        input.id = generatedId
         input.maxLength = 180;
         input.value = value;
         input.setAttribute("aria-label", label);
@@ -307,7 +309,7 @@
         if (event.target.matches("input, textarea")) readSettingsForm();
         if (event.target === elements.soundInput && elements.soundInput.checked) primeAudio();
     });
-    
+
     $("#rule-add").addEventListener("click", () => {
         state.rules.push("");
         renderSettings();
