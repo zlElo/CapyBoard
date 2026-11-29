@@ -7,7 +7,7 @@ window.CapyBoardModules.wheel = {
 
         const description = document.createElement("p");
         description.className = "module-description";
-        description.textContent = "Tragt Namen oder Aufgaben ein – eine Zeile pro Feld.";
+        description.textContent = "Öffnet die Einstellungen, um Einträge anzupassen und Gruppen zu verwalten.";
 
         const wheelStage = document.createElement("div");
         wheelStage.className = "class-wheel-stage";
@@ -83,6 +83,13 @@ window.CapyBoardModules.wheel = {
 
         presetsSection.append(presetsHeading, presetSaveRow, presetLoadRow);
 
+        const entriesEditor = document.createElement("details");
+        entriesEditor.className = "class-wheel-editor";
+
+        const entriesEditorSummary = document.createElement("summary");
+        entriesEditorSummary.textContent = "Einträge und Gruppen verwalten";
+        entriesEditor.append(entriesEditorSummary, entriesLabel, presetsSection);
+
         const status = document.createElement("p");
         status.className = "class-wheel-result";
         status.setAttribute("aria-live", "polite");
@@ -94,7 +101,7 @@ window.CapyBoardModules.wheel = {
         spinButton.textContent = "Drehen";
         spinButton.disabled = true;
 
-        container.append(heading, description, wheelStage, entriesLabel, presetsSection, status, spinButton);
+        container.append(heading, description, wheelStage, entriesEditor, status, spinButton);
 
         const context = wheel.getContext("2d");
         const colors = ["#3e4b38", "#8f9468", "#a46842", "#d3c3a7", "#736958", "#c5b69d"];
