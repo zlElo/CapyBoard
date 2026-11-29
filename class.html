@@ -105,6 +105,21 @@
                         </span>
                     </label>
                 </div>
+                <section class="settings-section class-cache-section" aria-labelledby="class-cache-heading">
+                    <h3 id="class-cache-heading">Gespeicherte Daten</h3>
+                    <p class="hint">Löscht die Modulauswahl, aktuelle Wheel-Einträge und gespeicherte Gruppen.</p>
+                    <button class="button button-quiet button-danger" id="class-cache-clear" type="button">
+                        CapyBoard-Cache leeren
+                    </button>
+                    <div class="class-cache-confirm" id="class-cache-confirm" hidden>
+                        <p>Alle gespeicherten Unterrichtsdaten auf diesem Gerät löschen?</p>
+                        <div class="class-module-controls">
+                            <button class="button button-quiet" id="class-cache-cancel" type="button">Abbrechen</button>
+                            <button class="button button-quiet button-danger" id="class-cache-confirm-button"
+                                type="button">Jetzt löschen</button>
+                        </div>
+                    </div>
+                </section>
             </div>
             <div class="dialog-footer">
                 <button class="button" id="class-settings-cancel" type="button">Abbrechen</button>

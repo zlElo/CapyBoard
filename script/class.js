@@ -7,7 +7,7 @@
         { id: "volume", title: "Lautstärkemesser" },
         { id: "wheel", title: "Glücksrad" }
     ];
-    const DEFAULT_SETTINGS = { modules: [], wheelEntries: [] };
+    const DEFAULT_SETTINGS = { modules: [], wheelEntries: [], wheelPresets: [] };
     const $ = (selector) => document.querySelector(selector);
     const elements = {
         settingsDialog: $("#class-settings-dialog"),
@@ -40,6 +40,18 @@
                     : [],
                 wheelEntries: Array.isArray(parsed.wheelEntries)
                     ? parsed.wheelEntries.filter((entry) => typeof entry === "string")
+                    : [],
+                wheelPresets: Array.isArray(parsed.wheelPresets)
+                    ? parsed.wheelPresets
+                        .filter((preset) => preset && typeof preset.name === "string" && Array.isArray(preset.entries))
+                        .map((preset) => ({
+                            name: preset.name.trim(),
+                            entries: preset.entries
+                                .filter((entry) => typeof entry === "string")
+                                .map((entry) => entry.trim())
+                                .filter(Boolean)
+                        }))
+                        .filter((preset) => preset.name && preset.entries.length >= 2)
                     : []
             };
         } catch (error) {
@@ -185,9 +197,20 @@
 
                 const destroy = definition.mount(card, {
                     entries: [...settings.wheelEntries],
+                    presets: settings.wheelPresets.map((preset) => ({
+                        name: preset.name,
+                        entries: [...preset.entries]
+                    })),
                     onEntriesChange(entries) {
                         settings.wheelEntries = entries;
                         saveSettings();
+                    },
+                    onPresetsChange(presets) {
+                        const previousPresets = settings.wheelPresets;
+                        settings.wheelPresets = presets;
+                        if (saveSettings()) return true;
+                        settings.wheelPresets = previousPresets;
+                        return false;
                     }
                 });
                 moduleInstances.set(module.id, {
@@ -212,12 +235,42 @@
         for (const input of elements.settingsForm.querySelectorAll('input[name="modules"]')) {
             input.checked = settings.modules.includes(input.value);
         }
+        $("#class-cache-clear").hidden = false;
+        $("#class-cache-confirm").hidden = true;
         elements.settingsDialog.showModal();
+    }
+
+    async function clearCache() {
+        const confirmButton = $("#class-cache-confirm-button");
+        confirmButton.disabled = true;
+
+        try {
+            if ("caches" in window) {
+                const cacheNames = await window.caches.keys();
+                const appCaches = cacheNames.filter((name) => name.startsWith("capyboard-"));
+                await Promise.all(appCaches.map((name) => window.caches.delete(name)));
+            }
+            localStorage.removeItem(STORAGE_KEY);
+            window.location.reload();
+        } catch (error) {
+            console.error("Der CapyBoard-Cache konnte nicht geleert werden.", error);
+            confirmButton.disabled = false;
+            showToast("Der CapyBoard-Cache konnte nicht geleert werden.");
+        }
     }
 
     $("#class-settings-open").addEventListener("click", openSettings);
     $("#class-settings-close-icon").addEventListener("click", () => elements.settingsDialog.close());
     $("#class-settings-cancel").addEventListener("click", () => elements.settingsDialog.close());
+    $("#class-cache-clear").addEventListener("click", () => {
+        $("#class-cache-clear").hidden = true;
+        $("#class-cache-confirm").hidden = false;
+    });
+    $("#class-cache-cancel").addEventListener("click", () => {
+        $("#class-cache-confirm").hidden = true;
+        $("#class-cache-clear").hidden = false;
+    });
+    $("#class-cache-confirm-button").addEventListener("click", clearCache);
     elements.settingsDialog.addEventListener("click", (event) => {
         if (event.target === elements.settingsDialog) elements.settingsDialog.close();
     });

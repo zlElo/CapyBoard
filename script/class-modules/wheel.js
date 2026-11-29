@@ -34,6 +34,55 @@ window.CapyBoardModules.wheel = {
         entriesInput.placeholder = "Zum Beispiel:\nMia\nNoah\nLina";
         entriesLabel.append(entriesInput);
 
+        const presetsSection = document.createElement("div");
+        presetsSection.className = "class-wheel-presets";
+
+        const presetsHeading = document.createElement("p");
+        presetsHeading.className = "class-wheel-presets-heading";
+        presetsHeading.textContent = "Eintragsgruppen";
+
+        const presetNameLabel = document.createElement("label");
+        presetNameLabel.className = "class-wheel-label";
+        presetNameLabel.textContent = "Gruppenname";
+
+        const presetNameInput = document.createElement("input");
+        presetNameInput.type = "text";
+        presetNameInput.className = "class-wheel-preset-name";
+        presetNameInput.maxLength = 60;
+        presetNameInput.placeholder = "Zum Beispiel: Klasse 8a";
+        presetNameLabel.append(presetNameInput);
+
+        const presetSaveButton = document.createElement("button");
+        presetSaveButton.className = "button button-quiet";
+        presetSaveButton.type = "button";
+        presetSaveButton.textContent = "Gruppe speichern";
+
+        const presetSelect = document.createElement("select");
+        presetSelect.className = "class-wheel-preset-select";
+        presetSelect.setAttribute("aria-label", "Gespeicherte Eintragsgruppen");
+
+        const presetLoadButton = document.createElement("button");
+        presetLoadButton.className = "button button-quiet";
+        presetLoadButton.type = "button";
+        presetLoadButton.textContent = "Laden";
+        presetLoadButton.disabled = true;
+
+        const presetDeleteButton = document.createElement("button");
+        presetDeleteButton.className = "button button-quiet";
+        presetDeleteButton.type = "button";
+        presetDeleteButton.textContent = "Löschen";
+        presetDeleteButton.disabled = true;
+
+        const presetSaveRow = document.createElement("div");
+        presetSaveRow.className = "class-wheel-preset-row";
+        presetSaveRow.append(presetNameLabel, presetSaveButton);
+
+        const presetLoadRow = document.createElement("div");
+        presetLoadRow.className = "class-wheel-preset-row";
+        presetLoadRow.append(presetSelect, presetLoadButton, presetDeleteButton);
+
+        presetsSection.append(presetsHeading, presetSaveRow, presetLoadRow);
+
         const status = document.createElement("p");
         status.className = "class-wheel-result";
         status.setAttribute("aria-live", "polite");
@@ -45,12 +94,16 @@ window.CapyBoardModules.wheel = {
         spinButton.textContent = "Drehen";
         spinButton.disabled = true;
 
-        container.append(heading, description, wheelStage, entriesLabel, status, spinButton);
+        container.append(heading, description, wheelStage, entriesLabel, presetsSection, status, spinButton);
 
         const context = wheel.getContext("2d");
         const colors = ["#3e4b38", "#8f9468", "#a46842", "#d3c3a7", "#736958", "#c5b69d"];
         const textColors = ["#faf6ed", "#2f382b", "#faf6ed", "#40382d", "#faf6ed", "#40382d"];
         let entries = options.entries.map((entry) => entry.trim()).filter(Boolean);
+        let presets = (options.presets || []).map((preset) => ({
+            name: preset.name,
+            entries: preset.entries.map((entry) => entry.trim()).filter(Boolean)
+        }));
         let rotation = 0;
         let spinTimer;
         let spinning = false;
@@ -112,6 +165,88 @@ window.CapyBoardModules.wheel = {
             updateEntryStatus();
         }
 
+        function renderPresets(selectedIndex = "") {
+            presetSelect.replaceChildren(new Option("Gruppe auswählen …", ""));
+            presets.forEach((preset, index) => {
+                presetSelect.add(new Option(preset.name, String(index)));
+            });
+            presetSelect.value = selectedIndex;
+            presetLoadButton.disabled = !presetSelect.value;
+            presetDeleteButton.disabled = !presetSelect.value;
+        }
+
+        function savePresets() {
+            if (typeof options.onPresetsChange !== "function") return false;
+            return options.onPresetsChange(presets.map((preset) => ({
+                name: preset.name,
+                entries: [...preset.entries]
+            }))) !== false;
+        }
+
+        function savePreset() {
+            saveEntries();
+            const name = presetNameInput.value.trim();
+            if (!name) {
+                status.textContent = "Gebt der Gruppe zuerst einen Namen.";
+                presetNameInput.focus();
+                return;
+            }
+            if (entries.length < 2) {
+                status.textContent = "Zum Speichern braucht eine Gruppe mindestens zwei Einträge.";
+                return;
+            }
+
+            const existingIndex = presets.findIndex((preset) =>
+                preset.name.toLowerCase() === name.toLowerCase()
+            );
+            const previousPresets = presets.map((preset) => ({
+                name: preset.name,
+                entries: [...preset.entries]
+            }));
+            const preset = { name, entries: [...entries] };
+            if (existingIndex >= 0) presets[existingIndex] = preset;
+            else presets.push(preset);
+
+            const selectedIndex = existingIndex >= 0 ? existingIndex : presets.length - 1;
+            if (!savePresets()) {
+                presets = previousPresets;
+                renderPresets();
+                status.textContent = "Die Gruppe konnte nicht gespeichert werden.";
+                return;
+            }
+            renderPresets(String(selectedIndex));
+            status.textContent = `„${name}“ wurde gespeichert.`;
+        }
+
+        function loadPreset() {
+            const preset = presets[Number(presetSelect.value)];
+            if (!presetSelect.value || !preset) return;
+
+            presetNameInput.value = preset.name;
+            entriesInput.value = preset.entries.join("\n");
+            saveEntries();
+            status.textContent = `„${preset.name}“ wurde geladen.`;
+        }
+
+        function deletePreset() {
+            const index = Number(presetSelect.value);
+            if (!presetSelect.value || !presets[index]) return;
+
+            const previousPresets = presets.map((preset) => ({
+                name: preset.name,
+                entries: [...preset.entries]
+            }));
+            const [deletedPreset] = presets.splice(index, 1);
+            if (!savePresets()) {
+                presets = previousPresets;
+                renderPresets(String(index));
+                status.textContent = "Die Gruppe konnte nicht gelöscht werden.";
+                return;
+            }
+            renderPresets();
+            status.textContent = `„${deletedPreset.name}“ wurde gelöscht.`;
+        }
+
         function finishSpin(selectedEntry) {
             if (!spinning) return;
             window.clearTimeout(spinTimer);
@@ -141,7 +276,15 @@ window.CapyBoardModules.wheel = {
         }
 
         entriesInput.addEventListener("input", saveEntries);
+        presetSelect.addEventListener("change", () => {
+            presetLoadButton.disabled = !presetSelect.value;
+            presetDeleteButton.disabled = !presetSelect.value;
+        });
+        presetSaveButton.addEventListener("click", savePreset);
+        presetLoadButton.addEventListener("click", loadPreset);
+        presetDeleteButton.addEventListener("click", deletePreset);
         spinButton.addEventListener("click", spin);
+        renderPresets();
         updateEntryStatus();
 
         return () => window.clearTimeout(spinTimer);
