@@ -191,7 +191,7 @@
     height: 100%;
     background: var(--leaf);
     border-radius: inherit;
-    transition: width .12s linear, background-color .15s ease;
+    transition: width .3s linear, background-color .15s ease;
 }
 
 .class-meter-level {
