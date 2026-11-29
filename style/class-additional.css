@@ -72,6 +72,7 @@
 }
 
 .class-module {
+    position: relative;
     display: grid;
     min-width: 0;
     align-content: start;
@@ -79,8 +80,48 @@
     padding: 14px 16px;
 }
 
+.class-module > .section-heading {
+    padding-right: 34px;
+}
+
 .class-module .section-heading {
     margin: 0;
+}
+
+.class-module-move {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: grid;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    place-items: center;
+    color: var(--muted);
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+    cursor: grab;
+    touch-action: none;
+}
+
+.class-module-move:hover {
+    color: var(--pine);
+    background: #e7decb;
+}
+
+.class-module-move:active {
+    cursor: grabbing;
+}
+
+.class-module-move svg {
+    width: 18px;
+    height: 18px;
+}
+
+.class-module.is-moving {
+    z-index: 1;
+    opacity: .7;
 }
 
 .class-module-empty {

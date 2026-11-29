@@ -7,7 +7,7 @@
         { id: "volume", title: "Lautstärkemesser" },
         { id: "wheel", title: "Glücksrad" }
     ];
-    const DEFAULT_SETTINGS = { modules: [], wheelEntries: [], wheelPresets: [] };
+    const DEFAULT_SETTINGS = { modules: [], moduleOrder: [], wheelEntries: [], wheelPresets: [] };
     const $ = (selector) => document.querySelector(selector);
     const elements = {
         settingsDialog: $("#class-settings-dialog"),
@@ -19,6 +19,7 @@
     const moduleScripts = new Map();
     let renderVersion = 0;
     let toastTimer;
+    let activeDrag;
     let settings = loadSettings();
 
     function showToast(message) {
@@ -37,6 +38,9 @@
             return {
                 modules: Array.isArray(parsed.modules)
                     ? [...new Set(parsed.modules.filter((id) => validIds.has(id)))]
+                    : [],
+                moduleOrder: Array.isArray(parsed.moduleOrder)
+                    ? [...new Set(parsed.moduleOrder.filter((id) => validIds.has(id)))]
                     : [],
                 wheelEntries: Array.isArray(parsed.wheelEntries)
                     ? parsed.wheelEntries.filter((entry) => typeof entry === "string")
@@ -75,9 +79,95 @@
     function createModuleCard(id) {
         const card = document.createElement("article");
         card.className = "panel class-module";
+        card.dataset.moduleId = id;
         card.setAttribute("aria-label", MODULES.find((module) => module.id === id).title);
         elements.moduleGrid.append(card);
         return card;
+    }
+
+    function saveModuleOrder() {
+        settings.moduleOrder = [...elements.moduleGrid.querySelectorAll(".class-module")]
+            .map((card) => card.dataset.moduleId)
+            .filter((id) => settings.modules.includes(id));
+        saveSettings();
+    }
+
+    function moveCardToPosition(card, clientX, clientY) {
+        const cards = [...elements.moduleGrid.querySelectorAll(".class-module")]
+            .filter((other) => other !== card);
+        if (cards.length === 0) return;
+
+        const target = cards.reduce((nearest, other) => {
+            const rect = other.getBoundingClientRect();
+            const distance = (rect.left + rect.width / 2 - clientX) ** 2
+                + (rect.top + rect.height / 2 - clientY) ** 2;
+            return !nearest || distance < nearest.distance ? { card: other, distance } : nearest;
+        }, null).card;
+        const rect = target.getBoundingClientRect();
+        const sameRow = clientY >= rect.top && clientY <= rect.bottom;
+        const after = sameRow
+            ? clientX > rect.left + rect.width / 2
+            : clientY > rect.top + rect.height / 2;
+        elements.moduleGrid.insertBefore(card, after ? target.nextSibling : target);
+    }
+
+    function finishPointerDrag() {
+        if (!activeDrag) return;
+        activeDrag.card.classList.remove("is-moving");
+        activeDrag = undefined;
+        saveModuleOrder();
+    }
+
+    document.addEventListener("pointermove", (event) => {
+        if (!activeDrag || event.pointerId !== activeDrag.pointerId) return;
+        event.preventDefault();
+        moveCardToPosition(activeDrag.card, event.clientX, event.clientY);
+    }, { passive: false });
+    document.addEventListener("pointerup", finishPointerDrag);
+    document.addEventListener("pointercancel", finishPointerDrag);
+    window.addEventListener("blur", finishPointerDrag);
+
+    function moveCardByKeyboard(card, direction) {
+        const sibling = direction < 0 ? card.previousElementSibling : card.nextElementSibling;
+        if (!sibling?.classList.contains("class-module")) return;
+
+        elements.moduleGrid.insertBefore(card, direction < 0 ? sibling : sibling.nextSibling);
+        saveModuleOrder();
+        card.querySelector(".class-module-move").focus();
+        const position = [...elements.moduleGrid.querySelectorAll(".class-module")].indexOf(card) + 1;
+        showToast(`${card.getAttribute("aria-label")} an Position ${position} verschoben.`);
+    }
+
+    function addMoveHandle(card, id) {
+        const module = MODULES.find((item) => item.id === id);
+        const handle = document.createElement("button");
+        handle.className = "class-module-move";
+        handle.type = "button";
+        handle.setAttribute("aria-label", `${module.title} verschieben`);
+        handle.title = "Modul verschieben";
+        handle.innerHTML = `
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 5h8M8 12h8M8 19h8" />
+                <circle cx="4.5" cy="5" r=".7" fill="currentColor" stroke="none" />
+                <circle cx="4.5" cy="12" r=".7" fill="currentColor" stroke="none" />
+                <circle cx="4.5" cy="19" r=".7" fill="currentColor" stroke="none" />
+            </svg>`;
+        handle.addEventListener("keydown", (event) => {
+            const directions = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 };
+            const direction = directions[event.key];
+            if (!direction) return;
+            event.preventDefault();
+            moveCardByKeyboard(card, direction);
+        });
+
+        handle.addEventListener("pointerdown", (event) => {
+            if (!event.isPrimary || event.button !== 0 || activeDrag) return;
+            event.preventDefault();
+            activeDrag = { card, pointerId: event.pointerId };
+            card.classList.add("is-moving");
+        });
+        card.append(handle);
     }
 
     function renderEmptyState() {
@@ -184,8 +274,13 @@
             return;
         }
 
-        for (const module of MODULES) {
-            if (!selectedIds.has(module.id)) continue;
+        const orderedModules = [
+            ...settings.moduleOrder.filter((id) => selectedIds.has(id)),
+            ...MODULES.map((module) => module.id)
+                .filter((id) => selectedIds.has(id) && !settings.moduleOrder.includes(id))
+        ];
+        for (const id of orderedModules) {
+            const module = MODULES.find((item) => item.id === id);
             const card = createModuleCard(module.id);
 
             try {
@@ -216,6 +311,7 @@
                 moduleInstances.set(module.id, {
                     destroy: typeof destroy === "function" ? destroy : () => {}
                 });
+                addMoveHandle(card, module.id);
             } catch (error) {
                 if (version !== renderVersion) return;
                 console.error(`Das Modul "${module.id}" konnte nicht geladen werden.`, error);
@@ -226,6 +322,7 @@
                 message.className = "module-error";
                 message.textContent = "Dieses Modul konnte nicht geladen werden. Bitte ladet die Seite neu.";
                 card.append(heading, message);
+                addMoveHandle(card, module.id);
                 showToast(`${module.title} konnte nicht geladen werden.`);
             }
         }
@@ -282,8 +379,13 @@
     });
     elements.settingsForm.addEventListener("submit", (event) => {
         event.preventDefault();
-        settings.modules = [...elements.settingsForm.querySelectorAll('input[name="modules"]:checked')]
+        const selectedModules = [...elements.settingsForm.querySelectorAll('input[name="modules"]:checked')]
             .map((input) => input.value);
+        settings.moduleOrder = [
+            ...settings.moduleOrder.filter((id) => selectedModules.includes(id)),
+            ...selectedModules.filter((id) => !settings.moduleOrder.includes(id))
+        ];
+        settings.modules = selectedModules;
         saveSettings();
         elements.settingsDialog.close();
         void renderModules();
