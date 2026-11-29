@@ -66,17 +66,17 @@
 
 .class-modules {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
     align-items: start;
-    gap: 16px;
+    gap: 12px;
 }
 
 .class-module {
     display: grid;
     min-width: 0;
     align-content: start;
-    gap: 13px;
-    padding: 20px;
+    gap: 10px;
+    padding: 14px 16px;
 }
 
 .class-module .section-heading {
@@ -86,8 +86,9 @@
 .class-module-empty {
     display: grid;
     justify-items: start;
-    gap: 10px;
-    padding: 22px;
+    grid-column: 1 / -1;
+    gap: 8px;
+    padding: 16px 18px;
 }
 
 .class-module-empty .section-heading,
@@ -186,11 +187,11 @@
 
 .class-clock-display {
     display: grid;
-    min-height: 190px;
+    min-height: 150px;
     align-content: center;
     justify-items: center;
-    gap: 10px;
-    padding: 22px;
+    gap: 8px;
+    padding: 14px;
     color: var(--white);
     background: var(--pine);
     border-radius: 14px 4px 14px 4px;
@@ -393,6 +394,74 @@
     cursor: not-allowed;
 }
 
+body.large-display .class-modules {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+    gap: 18px;
+}
+
+body.large-display .class-module {
+    gap: 13px;
+    padding: 20px 22px;
+}
+
+body.large-display .class-module-empty {
+    padding: 20px 22px;
+}
+
+body.large-display .class-content {
+    gap: 18px;
+}
+
+body.large-display .class-module .section-heading {
+    font-size: 23px;
+}
+
+body.large-display .module-description,
+body.large-display .module-status {
+    font-size: 16px;
+}
+
+body.large-display .class-clock-display {
+    min-height: 220px;
+    gap: 10px;
+    padding: 20px 16px;
+}
+
+body.large-display .class-clock-time {
+    font-size: clamp(72px, 8vw, 108px);
+}
+
+body.large-display .class-clock-date {
+    font-size: 16px;
+}
+
+body.large-display .class-meter-track {
+    height: 20px;
+}
+
+body.large-display .class-meter-level {
+    font-size: 26px;
+}
+
+body.large-display .class-wheel-stage {
+    width: min(380px, 100%);
+}
+
+body.large-display .class-wheel-editor > summary {
+    padding-top: 14px;
+    padding-bottom: 14px;
+    font-size: 16px;
+}
+
+body.large-display .class-wheel-entries {
+    min-height: 112px;
+    font-size: 16px;
+}
+
+body.large-display .class-wheel-result {
+    font-size: 17px;
+}
+
 @media (max-width: 800px) {
     .class-shell {
         width: min(100% - 32px, 700px);
@@ -411,8 +480,13 @@
     }
 
     .class-modules {
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
-        gap: 13px;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+        gap: 12px;
+    }
+
+    body.large-display .class-modules {
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+        gap: 16px;
     }
 }
 
@@ -454,11 +528,11 @@
     }
 
     .class-module {
-        padding: 17px;
+        padding: 14px;
     }
 
     .class-clock-display {
-        min-height: 165px;
+        min-height: 145px;
     }
 
     .class-clock-time {
@@ -471,6 +545,23 @@
 
     .class-wheel-preset-select {
         grid-column: 1 / -1;
+    }
+
+    body.large-display .class-modules {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.large-display .class-module {
+        gap: 11px;
+        padding: 15px;
+    }
+
+    body.large-display .class-clock-display {
+        min-height: 170px;
+    }
+
+    body.large-display .class-clock-time {
+        font-size: clamp(64px, 18vw, 82px);
     }
 }
 

@@ -271,6 +271,12 @@
         $("#class-cache-clear").hidden = false;
     });
     $("#class-cache-confirm-button").addEventListener("click", clearCache);
+    $("#class-large-display-button").addEventListener("click", (event) => {
+        const button = event.currentTarget;
+        const enabled = document.body.classList.toggle("large-display");
+        button.setAttribute("aria-pressed", String(enabled));
+        $("#class-large-display-label").textContent = enabled ? "Normale Ansicht" : "Großanzeige";
+    });
     elements.settingsDialog.addEventListener("click", (event) => {
         if (event.target === elements.settingsDialog) elements.settingsDialog.close();
     });
