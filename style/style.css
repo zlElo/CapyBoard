@@ -162,6 +162,15 @@ select:focus-visible {
     font-size: 12px;
 }
 
+.button-danger {
+    color: #8d3c32;
+    border-color: #cba99d;
+}
+
+.button-danger:hover {
+    background: #f2e3dc;
+}
+
 .icon-button {
     display: grid;
     width: 36px;
@@ -493,6 +502,10 @@ dialog::backdrop {
     margin: 0 0 13px;
     color: var(--pine);
     font-size: 14px;
+}
+
+.reset-button {
+    margin-top: 11px;
 }
 
 .field-grid {

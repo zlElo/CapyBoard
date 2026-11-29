@@ -374,6 +374,20 @@
         renderSchedules();
         showToast("Zeitplan gelöscht.");
     });
+    $("#reset-site-data").addEventListener("click", () => {
+        const confirmed = window.confirm("Alle gespeicherten CapyBoard-Daten in diesem Browser löschen und die Seite neu laden?");
+        if (!confirmed) return;
+
+        try {
+            localStorage.removeItem(STORAGE_KEY);
+        } catch (error) {
+            console.error("CapyBoard-Daten konnten nicht gelöscht werden.", error);
+            showToast("CapyBoard-Daten konnten nicht gelöscht werden.");
+            return;
+        }
+
+        window.location.reload();
+    });
     $("#large-display-button").addEventListener("click", (event) => {
         const button = event.currentTarget;
         const enabled = document.body.classList.toggle("large-display");
