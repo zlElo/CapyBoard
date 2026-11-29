@@ -985,7 +985,7 @@ body.large-display .footer {
 
 .home-hero {
     min-height: 220px;
-    grid-template-columns: minmax(0, 1fr) 145px;
+    grid-template-columns: minmax(0, 1fr) minmax(390px, 44%);
     padding: 34px 40px;
 }
 
@@ -1008,8 +1008,25 @@ body.large-display .footer {
     line-height: 1.6;
 }
 
+.home-mascot {
+    min-width: 0;
+    gap: 8px;
+}
+
 .home-mascot img {
-    width: 150px;
+    display: block;
+    height: auto;
+    object-fit: contain;
+}
+
+.home-mascot img:first-child {
+    width: clamp(135px, 12vw, 165px);
+    flex: 0 0 auto;
+}
+
+.home-mascot img:nth-child(2) {
+    width: clamp(210px, 20vw, 280px);
+    flex: 0 1 auto;
 }
 
 .home-choices {
@@ -1120,12 +1137,16 @@ body.large-display .footer {
 
     .home-hero {
         min-height: 200px;
-        grid-template-columns: minmax(0, 1fr) 110px;
+        grid-template-columns: minmax(0, 1fr) minmax(300px, 44%);
         padding: 27px;
     }
 
-    .home-mascot img {
-        width: 115px;
+    .home-mascot img:first-child {
+        width: 112px;
+    }
+
+    .home-mascot img:nth-child(2) {
+        width: 180px;
     }
 
     .home-links {
@@ -1139,6 +1160,28 @@ body.large-display .footer {
 
     .home-link-title {
         font-size: 24px;
+    }
+}
+
+@media (max-width: 640px) {
+    .home-hero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+        padding: 24px 20px;
+    }
+
+    .home-mascot {
+        width: min(100%, 340px);
+        min-height: 0;
+        justify-self: center;
+    }
+
+    .home-mascot img:first-child {
+        width: clamp(84px, 27vw, 112px);
+    }
+
+    .home-mascot img:nth-child(2) {
+        width: clamp(140px, 43vw, 190px);
     }
 }
 
@@ -1159,8 +1202,7 @@ body.large-display .footer {
 
     .home-hero {
         min-height: 0;
-        grid-template-columns: minmax(0, 1fr) 68px;
-        padding: 23px 17px;
+        padding: 21px 16px;
     }
 
     .home-title {
@@ -1170,10 +1212,6 @@ body.large-display .footer {
     .home-intro {
         margin-top: 10px;
         font-size: 13px;
-    }
-
-    .home-mascot img {
-        width: 72px;
     }
 
     .home-section-title {
