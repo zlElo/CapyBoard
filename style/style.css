@@ -506,6 +506,7 @@ dialog::backdrop {
 
 .reset-button {
     margin-top: 11px;
+    color: var(--urgent);
 }
 
 .field-grid {
