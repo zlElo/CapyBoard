@@ -1,13 +1,119 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="de">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CapyBoard - Unterrichtsübersicht</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#efe5d4">
+    <meta name="description" content="CapyBoard – eine ruhige, flexible Unterrichtsübersicht für euren Schulalltag.">
+    <title>CapyBoard — Unterrichtsübersicht</title>
     <link rel="icon" type="image/x-icon" href="images/logo.png">
     <link rel="stylesheet" href="style/style.css">
+    <link rel="stylesheet" href="style/class-additional.css">
+    <script src="script/class.js" defer></script>
+    <script src="script/copyright.js" defer></script>
 </head>
+
 <body>
-    
+    <main class="app-shell class-shell">
+        <header class="topbar">
+            <div class="brand" aria-label="CapyBoard">
+                <a class="brand-mark" href="index.html" aria-label="Zur CapyBoard-Startseite">
+                    <img src="images/logo.png" alt="">
+                </a>
+                <div>
+                    <a class="class-brand-link" href="index.html">
+                        <p class="brand-name">CapyBoard</p>
+                    </a>
+                    <p class="brand-caption">Unterrichtsübersicht</p>
+                </div>
+            </div>
+            <div class="top-actions">
+                <button class="button" id="class-settings-open" type="button" aria-label="Module auswählen"
+                    aria-haspopup="dialog">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path
+                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0-.33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z">
+                        </path>
+                    </svg>
+                    <span class="class-actions-label">Module</span>
+                </button>
+                <button class="button" id="class-fullscreen-button" type="button" aria-label="Vollbild aktivieren">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4" />
+                    </svg>
+                    <span class="fullscreen-label">Vollbild</span>
+                </button>
+            </div>
+        </header>
+
+        <section class="class-content" aria-labelledby="modules-heading">
+            <div class="class-content-heading">
+                <div>
+                    <h2 class="section-heading" id="modules-heading">Eure Module</h2>
+                </div>
+            </div>
+            <div class="class-modules" id="class-modules"></div>
+        </section>
+
+        <footer class="footer">
+            <span>CapyBoard</span>
+            <span id="copyright-year"></span>
+        </footer>
+    </main>
+
+    <dialog id="class-settings-dialog" aria-labelledby="class-settings-title">
+        <form id="class-settings-form">
+            <div class="dialog-header">
+                <div>
+                    <h2 id="class-settings-title">Unterricht einrichten</h2>
+                    <p>Wählt aus, was auf der Unterrichtsübersicht erscheinen soll.</p>
+                </div>
+                <button class="icon-button" id="class-settings-close-icon" type="button"
+                    aria-label="Einstellungen schließen">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" aria-hidden="true">
+                        <path d="m6 6 12 12M18 6 6 18" />
+                    </svg>
+                </button>
+            </div>
+            <div class="dialog-body">
+                <p class="hint class-module-hint">Jedes Modul wird erst geladen, wenn ihr es hier auswählt.</p>
+                <div class="class-module-options">
+                    <label class="class-module-option">
+                        <input type="checkbox" name="modules" value="clock">
+                        <span>
+                            <span class="class-option-title">Uhrzeit</span>
+                            <span class="class-option-description">Eine gut lesbare Uhr mit Datum.</span>
+                        </span>
+                    </label>
+                    <label class="class-module-option">
+                        <input type="checkbox" name="modules" value="volume">
+                        <span>
+                            <span class="class-option-title">Lautstärkemesser</span>
+                            <span class="class-option-description">Zeigt die Umgebungslautstärke über das Mikrofon.</span>
+                        </span>
+                    </label>
+                    <label class="class-module-option">
+                        <input type="checkbox" name="modules" value="wheel">
+                        <span>
+                            <span class="class-option-title">Glücksrad</span>
+                            <span class="class-option-description">Wählt zufällig einen Namen oder eine Aufgabe aus.</span>
+                        </span>
+                    </label>
+                </div>
+            </div>
+            <div class="dialog-footer">
+                <button class="button" id="class-settings-cancel" type="button">Abbrechen</button>
+                <button class="button button-primary" type="submit">Auswahl übernehmen</button>
+            </div>
+        </form>
+    </dialog>
+
+    <div class="toast" id="class-toast" role="status" aria-live="polite" hidden></div>
 </body>
+
 </html>
