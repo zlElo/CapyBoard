@@ -50,7 +50,7 @@ window.CapyBoardModules.wheel = {
         const context = wheel.getContext("2d");
         const colors = ["#3e4b38", "#8f9468", "#a46842", "#d3c3a7", "#736958", "#c5b69d"];
         const textColors = ["#faf6ed", "#2f382b", "#faf6ed", "#40382d", "#faf6ed", "#40382d"];
-        let entries = options.entries.filter((entry) => entry.trim());
+        let entries = options.entries.map((entry) => entry.trim()).filter(Boolean);
         let rotation = 0;
         let spinTimer;
         let spinning = false;
@@ -98,14 +98,18 @@ window.CapyBoardModules.wheel = {
             });
         }
 
-        function saveEntries() {
-            entries = entriesInput.value.split("\n").map((entry) => entry.trim()).filter(Boolean);
-            options.onEntriesChange([...entries]);
+        function updateEntryStatus() {
             spinButton.disabled = entries.length < 2 || spinning;
             status.textContent = entries.length < 2
                 ? "Fügt mindestens zwei Einträge hinzu, um das Rad zu starten."
                 : `${entries.length} Einträge bereit.`;
             drawWheel();
+        }
+
+        function saveEntries() {
+            entries = entriesInput.value.split("\n").map((entry) => entry.trim()).filter(Boolean);
+            options.onEntriesChange([...entries]);
+            updateEntryStatus();
         }
 
         function finishSpin(selectedEntry) {
@@ -138,7 +142,7 @@ window.CapyBoardModules.wheel = {
 
         entriesInput.addEventListener("input", saveEntries);
         spinButton.addEventListener("click", spin);
-        drawWheel();
+        updateEntryStatus();
 
         return () => window.clearTimeout(spinTimer);
     }
