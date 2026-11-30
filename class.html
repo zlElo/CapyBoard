@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#efe5d4">
     <meta name="description" content="CapyBoard – eine ruhige, flexible Unterrichtsübersicht für euren Schulalltag.">
     <title>CapyBoard — Unterrichtsübersicht</title>
-    <link rel="icon" type="image/x-icon" href="images/logo.png">
+    <link rel="icon" type="image/png" sizes="64x64" href="images/responsive/favicon.png">
     <link rel="stylesheet" href="style/style.css">
     <link rel="stylesheet" href="style/class-additional.css">
     <script src="script/class.js" defer></script>
@@ -19,7 +19,12 @@
         <header class="topbar">
             <div class="brand" aria-label="CapyBoard">
                 <a class="brand-mark" href="/" aria-label="Zur CapyBoard-Startseite">
-                    <img src="images/logo.png" alt="">
+                    <picture>
+                        <source type="image/webp"
+                            srcset="images/responsive/logo-64.webp 64w, images/responsive/logo-128.webp 128w, images/responsive/logo-256.webp 256w, images/responsive/logo-384.webp 384w, images/responsive/logo-512.webp 512w"
+                            sizes="36px">
+                        <img src="images/responsive/logo-fallback.png" width="512" height="512" alt="" decoding="async">
+                    </picture>
                 </a>
                 <div>
                     <a class="class-brand-link" href="/">

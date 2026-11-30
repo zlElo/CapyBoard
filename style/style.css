@@ -85,6 +85,7 @@ select:focus-visible {
 }
 
 .brand-mark {
+    position: relative;
     display: grid;
     width: 36px;
     height: 36px;
@@ -95,6 +96,12 @@ select:focus-visible {
     width: 100%;
     height: 100%;
     object-fit: contain;
+}
+
+.brand-mark picture {
+    position: absolute;
+    inset: 0;
+    display: block;
 }
 
 .brand-name {
@@ -271,8 +278,15 @@ select:focus-visible {
     stroke-width: .8;
 }
 
-.mascot-wrap img {
+.exam-mascot picture {
+    display: block;
     width: 150%;
+}
+
+.exam-mascot img {
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
 .countdown-card {
@@ -714,7 +728,7 @@ textarea {
         min-height: 140px;
     }
 
-    .mascot-wrap img {
+    .exam-mascot picture {
         width: 76px;
     }
 
@@ -816,8 +830,11 @@ body.large-display .date-line {
     font-size: 17px;
 }
 
-body.large-display .mascot-wrap img {
+body.large-display .exam-mascot picture {
     width: 155px;
+}
+
+body.large-display .exam-mascot img {
     max-height: 245px;
 }
 
@@ -889,7 +906,7 @@ body.large-display .footer {
         font-size: clamp(88px, 14vw, 132px);
     }
 
-    body.large-display .mascot-wrap img {
+    body.large-display .exam-mascot picture {
         width: 118px;
     }
 
@@ -928,7 +945,7 @@ body.large-display .footer {
         font-size: clamp(58px, 15vw, 78px);
     }
 
-    body.large-display .mascot-wrap img {
+    body.large-display .exam-mascot picture {
         width: 68px;
     }
 
@@ -1015,16 +1032,21 @@ body.large-display .footer {
 
 .home-mascot img {
     display: block;
+    width: 100%;
     height: auto;
     object-fit: contain;
 }
 
-.home-mascot img:first-child {
+.home-mascot picture {
+    display: block;
+}
+
+.home-mascot-capy {
     width: clamp(135px, 12vw, 165px);
     flex: 0 0 auto;
 }
 
-.home-mascot img:nth-child(2) {
+.home-mascot-bubble {
     width: clamp(210px, 20vw, 280px);
     flex: 0 1 auto;
 }
@@ -1141,11 +1163,11 @@ body.large-display .footer {
         padding: 27px;
     }
 
-    .home-mascot img:first-child {
+    .home-mascot-capy {
         width: 112px;
     }
 
-    .home-mascot img:nth-child(2) {
+    .home-mascot-bubble {
         width: 180px;
     }
 
@@ -1176,11 +1198,11 @@ body.large-display .footer {
         justify-self: center;
     }
 
-    .home-mascot img:first-child {
+    .home-mascot-capy {
         width: clamp(84px, 27vw, 112px);
     }
 
-    .home-mascot img:nth-child(2) {
+    .home-mascot-bubble {
         width: clamp(140px, 43vw, 190px);
     }
 }
