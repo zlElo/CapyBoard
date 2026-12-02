@@ -1,13 +1,151 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Über CapyBoard</title>
-    <link rel="stylesheet" href="style/style.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#efe5d4">
+    <meta name="description" content="CapyBoard – Prüfungs- und Unterrichtsübersicht für euren Schulalltag.">
+    <title>CapyBoard — Über</title>
     <link rel="icon" type="image/png" sizes="64x64" href="images/responsive/favicon.png">
+    <link rel="stylesheet" href="style/style.css">
+    <script src="script/copyright.js" defer></script>
 </head>
+
 <body>
-    
+    <main class="app-shell about-shell">
+        <header class="topbar">
+            <div class="brand" aria-label="CapyBoard">
+                <a class="brand-mark" href="/" aria-label="Zur CapyBoard-Startseite">
+                    <picture>
+                        <source type="image/webp"
+                            srcset="images/responsive/logo-64.webp 64w, images/responsive/logo-128.webp 128w, images/responsive/logo-256.webp 256w, images/responsive/logo-384.webp 384w, images/responsive/logo-512.webp 512w"
+                            sizes="36px">
+                        <img src="images/responsive/logo-fallback.png" width="512" height="512" alt="" decoding="async">
+                    </picture>
+                </a>
+                <div>
+                    <a class="class-brand-link" href="/">
+                        <p class="brand-name">CapyBoard</p>
+                    </a>
+                    <p class="brand-caption">Über das Projekt</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="about-content">
+            <section class="panel about-section" aria-labelledby="about-title">
+                <p class="eyebrow about-eyebrow">CapyBoard</p>
+                <h1 class="about-title" id="about-title">Ein ruhiger Ort für den Schulalltag.</h1>
+                <p>CapyBoard ist ein privates, nicht-kommerzielles Projekt mit einer Prüfungs- und einer
+                    Unterrichtsübersicht. Die Seiten laufen direkt im Browser und benötigen kein Benutzerkonto.</p>
+                <p>Prüfungszeiten, Hinweise, Regeln, Modulreihenfolge und Glücksrad-Einträge werden lokal in deinem
+                    Browser gespeichert. Sie werden durch die CapyBoard-Anwendung nicht an den Betreiber übertragen.</p>
+                <p>Der Lautstärkemesser fragt den Mikrofonzugriff erst an, wenn du die Messung selbst startest. Die
+                    Audioanalyse findet im Browser statt; die Anwendung zeichnet den Ton nicht auf und sendet ihn nicht
+                    an den Betreiber.</p>
+            </section>
+
+            <section class="panel about-section" id="impressum" aria-labelledby="impressum-title">
+                <h2 id="impressum-title">Betreiber und Kontakt</h2>
+                <address>
+                    Leo Lutz<br>
+                    E-Mail: <a href="mailto:mail@zlelo.de">mail@zlelo.de</a>
+                </address>
+            </section>
+
+            <section class="panel about-section" id="datenschutz" aria-labelledby="privacy-title">
+                <h2 id="privacy-title">Datenschutzerklärung</h2>
+                <p class="about-updated">Stand: 2. Dezember 2026</p>
+                <p>In dieser Erklärung erfährst du, welche personenbezogenen Daten bei der Nutzung von CapyBoard
+                    verarbeitet werden. CapyBoard setzt nach aktuellem Stand keine Analyse- oder Werbedienste ein.</p>
+
+                <h3>1. Verantwortlicher</h3>
+                <p>Verantwortlich für die Verarbeitung personenbezogener Daten durch CapyBoard ist:</p>
+                <address>
+                    Leo Lutz<br>
+                    E-Mail: <a href="mailto:mail@zlelo.de">mail@zlelo.de</a>
+                </address>
+
+                <h3>2. Hosting und Server-Protokolle</h3>
+                <p>Diese Website wird als statische Website über GitHub Pages bereitgestellt. Beim Aufruf einer
+                    GitHub-Pages-Website wird nach Angaben von GitHub die IP-Adresse der Besuchenden zu
+                    Sicherheitszwecken protokolliert. GitHub kann nach eigener Datenschutzerklärung außerdem
+                    Nutzungs- und Geräteinformationen verarbeiten. CapyBoard erhält über die Website keine individuellen
+                    Zugriffsprotokolle und verwendet sie nicht für eigene Besucherstatistiken. Die Bereitstellung und
+                    Absicherung des Angebots liegt im berechtigten Interesse des Betreibers (Art. 6 Abs. 1 lit. f
+                    DSGVO). GitHub verarbeitet Daten außerdem nach den eigenen, dort beschriebenen Zwecken und
+                    Rechtsgrundlagen.</p>
+                <p>Anbieter ist GitHub. GitHubs Verarbeitung richtet sich nach den eigenen Datenschutzinformationen.
+                    GitHub gibt an, Daten unter anderem in den USA und anderen Ländern zu speichern oder zu verarbeiten;
+                    für bestimmte Übermittlungen aus dem EWR beschreibt GitHub den Einsatz von
+                    EU-Standardvertragsklauseln und seine Teilnahme am Datenschutzrahmen EU–USA. Einzelheiten,
+                    Empfänger, Rechtsgrundlagen und Aufbewahrungsfristen findest du in den Informationen von GitHub:
+                </p>
+                <ul>
+                    <li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages: Datenerhebung</a></li>
+                    <li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub-Datenschutzerklärung</a></li>
+                </ul>
+
+                <h3>3. Einstellungen im lokalen Browserspeicher</h3>
+                <p>Wenn du Einstellungen verwendest, speichert CapyBoard sie im lokalen Speicher deines Browsers
+                    (localStorage). Dazu können Prüfungszeiten, Texte und gespeicherte Zeitpläne sowie die gewählten
+                    Module, deren Reihenfolge und Glücksrad-Einträge oder Eintragsgruppen gehören. Diese Daten werden
+                    von der Anwendung auf deinem Gerät gespeichert und nicht an den Betreiber übermittelt. Sie bleiben
+                    dort, bis du sie in CapyBoard oder in den Website-Dateneinstellungen deines Browsers löschst. Die
+                    Speicherung dient den von dir ausdrücklich genutzten Funktionen; soweit die Speicherung auf deinem
+                    Endgerät dafür unbedingt erforderlich ist, erfolgt sie nach § 25 Abs. 2 Nr. 2 TDDDG. Die damit
+                    verbundene Verarbeitung erfolgt, soweit erforderlich, zur Bereitstellung dieser Funktionen
+                    (Art. 6 Abs. 1 lit. b DSGVO).</p>
+                <p>Wer Zugriff auf dasselbe Gerät und Browserprofil hat, kann diese gespeicherten Angaben ebenfalls
+                    einsehen. Gib auf gemeinsam genutzten Geräten keine vertraulichen Angaben oder personenbezogenen
+                    Daten ein, die dort nicht sichtbar sein sollen. Beim Glücksrad entscheidest du selbst, welche Namen
+                    oder Einträge du speicherst.</p>
+
+                <h3>4. Mikrofon beim Lautstärkemesser</h3>
+                <p>Der Lautstärkemesser nutzt die Mikrofonfunktion des Browsers ausschließlich, nachdem du
+                    „Messung starten“ auswählst und der Browser den Zugriff erlaubt. Das Audiosignal wird im Browser
+                    analysiert und nicht aufgezeichnet oder an CapyBoard übermittelt. Die Messung endet, wenn du sie
+                    beendest oder die Seite verlassen wird. Du kannst die Mikrofonberechtigung zusätzlich in den
+                    Einstellungen deines Browsers widerrufen.</p>
+
+                <h3>5. Cookies, Analyse und externe Inhalte</h3>
+                <p>Die CapyBoard-Anwendung setzt selbst keine Cookies und bindet nach aktuellem Stand keine Analyse-,
+                    Werbe-, Schriftarten- oder Video-Dienste Dritter ein. GitHub kann im Rahmen seines Hostings eigene
+                    Technologien einsetzen; dazu gelten GitHubs Datenschutzinformationen. Die Einstellungen werden
+                    über den oben beschriebenen lokalen Browserspeicher verwaltet. Links zu externen Seiten, etwa zu
+                    GitHub, führen zu deren eigenen Angeboten und Datenschutzinformationen.</p>
+
+                <h3>6. Kontakt per E-Mail</h3>
+                <p>Wenn du per E-Mail Kontakt aufnimmst, verarbeitet Leo Lutz die von dir übermittelten Kontaktdaten
+                    und den Inhalt deiner Nachricht, um die Anfrage zu bearbeiten. Die Angaben werden gelöscht, sobald
+                    die Anfrage abschließend bearbeitet ist, sofern keine gesetzlichen Aufbewahrungspflichten bestehen
+                    oder die Daten zur Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen benötigt werden.
+                    Die Übermittlung per E-Mail erfolgt über die beteiligten E-Mail-Anbieter. Rechtsgrundlage ist
+                    Art. 6 Abs. 1 lit. f DSGVO (Interesse an der Bearbeitung von Anfragen); wenn deine Anfrage auf den
+                    Abschluss eines Vertrags gerichtet ist, zusätzlich Art. 6 Abs. 1 lit. b DSGVO.</p>
+
+                <h3>7. Deine Datenschutzrechte</h3>
+                <p>Nach Maßgabe der gesetzlichen Voraussetzungen hast du insbesondere das Recht auf Auskunft,
+                    Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Widerspruch
+                    gegen bestimmte Verarbeitungen. Eine erteilte Einwilligung kannst du mit Wirkung für die Zukunft
+                    widerrufen. Für Fragen oder Anfragen zur Verarbeitung durch den Betreiber erreichst du
+                    <a href="mailto:mail@zlelo.de">mail@zlelo.de</a>. Lokal im Browser gespeicherte Daten kann der
+                    Betreiber nicht für dich abrufen; du kannst sie selbst in CapyBoard oder in den
+                    Browsereinstellungen löschen.</p>
+                <p>Außerdem hast du das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren,
+                    insbesondere bei der Aufsichtsbehörde deines gewöhnlichen Aufenthaltsorts, deines Arbeitsplatzes
+                    oder des Orts des mutmaßlichen Verstoßes.</p>
+
+                <h3>8. Änderungen</h3>
+                <p>Wenn sich die Website oder ihre Datenverarbeitung ändert, wird diese Erklärung entsprechend
+                    angepasst. Bitte prüfe die hier veröffentlichte Fassung erneut, wenn du CapyBoard später wieder
+                    verwendest.</p>
+            </section>
+        </div>
+        <footer class="footer">
+            <span>CapyBoard · <a href="/">Startseite</a></span>
+            <span id="copyright-year"></span>
+        </footer>
+    </main>
 </body>
 </html>

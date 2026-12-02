@@ -84,6 +84,10 @@ select:focus-visible {
     gap: 11px;
 }
 
+.brand a {
+    text-decoration: none;
+}
+
 .brand-mark {
     position: relative;
     display: grid;
@@ -137,6 +141,10 @@ select:focus-visible {
     border-radius: 6px;
     cursor: pointer;
     transition: background-color .15s ease;
+}
+
+a.button {
+    text-decoration: none;
 }
 
 .button:hover {
@@ -453,6 +461,106 @@ select:focus-visible {
     color: var(--muted);
     border-top: 1px solid var(--line);
     font-size: 11px;
+}
+
+.about-section a {
+    color: var(--pine);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.footer a {
+    color: var(--pine);
+    text-decoration: none;
+}
+
+.footer a:hover {
+    color: var(--clay);
+}
+
+.about-content {
+    display: grid;
+    width: min(860px, 100%);
+    grid-column: 1 / -1;
+    align-content: start;
+    justify-self: center;
+    gap: 16px;
+}
+
+.about-shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    gap: 20px;
+}
+
+.about-section {
+    display: grid;
+    gap: 12px;
+    padding: 22px 24px;
+    line-height: 1.65;
+}
+
+.about-section > * {
+    margin: 0;
+}
+
+.about-section h2 {
+    color: var(--pine);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(24px, 4vw, 32px);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.about-section h3 {
+    margin-top: 12px;
+    color: var(--pine);
+    font-size: 16px;
+}
+
+.about-section ul {
+    display: grid;
+    gap: 7px;
+    padding-left: 22px;
+}
+
+.about-section address {
+    font-style: normal;
+}
+
+.about-eyebrow {
+    margin: 0;
+    color: var(--clay);
+}
+
+.about-title {
+    max-width: 700px;
+    margin: 0;
+    color: var(--pine);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(32px, 6vw, 48px);
+    font-weight: 400;
+    letter-spacing: -.035em;
+    line-height: 1.1;
+}
+
+.about-updated,
+.about-legal-note {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.about-notice {
+    padding: 13px 15px;
+    color: #704b20;
+    background: #f3ead9;
+    border: 1px solid #d5bd91;
+    border-radius: 6px;
+}
+
+.about-legal-note {
+    margin: 0;
+    line-height: 1.55;
 }
 
 dialog {
